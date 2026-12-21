@@ -1,0 +1,165 @@
+@import 'tailwindcss';
+
+@theme {
+  /* 색 토큰 5개 — 토큰 외 색은 쓰지 않는다 (선·면 농도는 투명도로 조절) */
+  --color-paper: #f2f5f9;
+  --color-surface: #ffffff;
+  --color-ink: #0e2350;
+  --color-blue: #2453c4;
+  --color-mint: #2fdcc7;
+
+  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, 'SFMono-Regular', monospace;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-snap: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+  }
+  body {
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 16px;
+    word-break: keep-all;
+  }
+  button:not(:disabled),
+  [role='button'],
+  [role='tab'],
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-mint);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+}
+
+/* 도면 격자 */
+@utility bp-grid {
+  background-image:
+    linear-gradient(color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, currentColor 9%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+@utility bp-grid-fine {
+  background-image:
+    linear-gradient(color-mix(in oklab, currentColor 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, currentColor 5%, transparent) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+/* 도면 태그 모양: 오른쪽 위 모서리를 깎는다 */
+@utility corner-cut {
+  clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 0 100%);
+}
+
+/* ── 히어로 첫 진입 연출 (CSS로 처리해 JS 로딩 전에도 재생) ── */
+@keyframes line-up {
+  from { transform: translateY(110%); }
+  to { transform: translateY(0); }
+}
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes highlight {
+  from { background-size: 0% 100%; }
+  to { background-size: 100% 100%; }
+}
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes pin-pop {
+  0% { transform: scale(0); }
+  70% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+@keyframes pulse-ring {
+  0% { transform: scale(1); opacity: 0.7; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+.reveal-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+.reveal-line > span {
+  display: inline-block;
+  animation: line-up 0.6s var(--ease-out-expo) both;
+}
+.anim-fade {
+  animation: fade-in 0.6s var(--ease-out-expo) both;
+}
+.hl {
+  background-image: linear-gradient(var(--color-mint), var(--color-mint));
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  background-size: 100% 100%;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: var(--color-ink);
+  padding: 0 0.12em;
+  margin: 0 -0.04em;
+}
+.hl-anim {
+  animation: highlight 0.7s var(--ease-out-expo) both;
+}
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 0.8s var(--ease-out-expo) both;
+}
+.pin-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pin-pop 0.4s var(--ease-snap) both;
+}
+.pulse-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: pulse-ring 2s var(--ease-out-expo) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .pulse-ring { display: none; }
+}
+
+/* 흐르는 사진 띠: 마우스를 올리거나 포커스하면 멈춤, 동작 줄이기면 가로 스크롤 */
+@keyframes marquee {
+  to { transform: translateX(-50%); }
+}
+.marquee { overflow: hidden; }
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 90s linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track,
+.marquee:focus .marquee-track {
+  animation-play-state: paused;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; }
+  .marquee-track { animation: none; }
+  .marquee-track > ul + ul { display: none; }
+}

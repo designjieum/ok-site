@@ -1,12 +1,17 @@
 node_modules
-dist
-dist-ssr
-*.local
+.next
+out
+qa
 *.tsbuildinfo
-
-.vscode/*
-!.vscode/extensions.json
-
+next-env.d.ts
 .claude/settings.local.json
-
 .DS_Store
+_source
+
+# 작업용 파일 (저장소에 올리지 않음)
+_legacy
+_source
+CLAUDE.md
+copy-guide.md
+okrepair.md
+new_logo.png
