@@ -19,8 +19,17 @@ function CaseRow({ c, flip }: { c: Item; flip: boolean }) {
       <div className={`grid grid-cols-2 gap-3 lg:col-span-7 ${flip ? 'lg:order-2' : ''}`}>
         {c.ready ? (
           <>
-            <RevealImage src={c.before} alt={`${c.place} 수리 전`} className="aspect-[4/3]" />
-            <RevealImage src={c.after} alt={`${c.place} 수리 후`} className="aspect-[4/3]" delay={0.12} />
+            {[c.before, c.after].map((src, i) => (
+              <div key={src} className="relative">
+                <RevealImage src={src} alt={`${c.place} ${CASES.photoLabels[i]}`} className="aspect-[4/3]" delay={i * 0.12} />
+                <span
+                  aria-hidden="true"
+                  className={`absolute top-0 left-0 px-3 py-2 text-[13px] leading-none font-semibold ${i === 1 ? 'bg-mint text-ink' : 'bg-ink text-surface'}`}
+                >
+                  {CASES.photoLabels[i]}
+                </span>
+              </div>
+            ))}
           </>
         ) : (
           <>
@@ -32,7 +41,7 @@ function CaseRow({ c, flip }: { c: Item; flip: boolean }) {
 
       <div className={`lg:col-span-5 ${flip ? 'lg:order-1' : ''}`}>
         <p className="font-mono text-[13px] leading-none tracking-[0.1em] text-mint">{c.no}</p>
-        <h3 className="mt-4 text-[22px] leading-[1.35] font-bold tracking-[-0.02em] break-keep md:text-[26px]">{c.place}</h3>
+        <h3 className="mt-4 text-[22px] leading-[1.35] font-bold tracking-[-0.02em] break-keep text-balance md:text-[26px]">{c.place}</h3>
         {/* 증상 → 원인 → 해결을 배관 한 줄로 잇는다 */}
         <ol className="relative mt-6 space-y-6 pl-8 before:absolute before:top-2 before:bottom-2 before:left-[7px] before:w-[3px] before:bg-blue">
           {[c.symptom, c.cause, c.fix].map((text, i) => (

@@ -10,7 +10,7 @@ export function Strengths() {
       <div className="mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
         <h2 id="strengths-title" className="text-[clamp(30px,4vw,52px)] leading-[1.22] font-extrabold tracking-[-0.03em] break-keep text-balance">
           {s.title.map((t) => (
-            <span key={t} className="block">{t}</span>
+            <span key={t} className="block">{t}{' '}</span>
           ))}
         </h2>
 

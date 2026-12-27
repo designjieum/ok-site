@@ -56,6 +56,25 @@ await Promise.all(FIELD.map(async ([src, out, cy]) => {
   console.log(out, `${Math.round(r.size / 1024)}KB`)
 }))
 
+// 사례 전·후 사진 (_source/images/사례)
+// 숫자는 세로 사진에서 보여줄 위치 (0 위 ~ 1 아래)
+const CASE = [
+  ['사례1.jpg', 'case-01-before.webp', 0.5],
+  ['사례1-1.jpg', 'case-01-after.webp', 0.5],
+  ['사례2.jpg', 'case-02-before.webp', 0.56],
+  ['사례2-2.jpg', 'case-02-after.webp', 0.5],
+  ['사례3.jpg', 'case-03-before.webp', 0.48],
+  ['사례3-3.jpg', 'case-03-after.webp', 0.66],
+  ['사례4.jpg', 'case-04-before.webp', 0.54],
+  ['사례4-4.jpg', 'case-04-after.webp', 0.48],
+]
+await Promise.all(CASE.map(async ([src, out, cy]) => {
+  const { data, info } = await sharp(`_source/images/사례/${src}`).rotate().toBuffer({ resolveWithObject: true })
+  const h = Math.min(info.height, Math.round(info.width * 0.75))
+  const top = Math.round(Math.max(0, Math.min(info.height - h, info.height * cy - h / 2)))
+  await sharp(data).extract({ left: 0, top, width: info.width, height: h }).resize(960, 720, { withoutEnlargement: true }).webp({ quality: 82 }).toFile(`public/images/${out}`)
+}))
+
 await Promise.all(LIST.map(async ([src, out, w, h]) => {
   let img = sharp(`_source/images/${src}`)
   if (src === 'cta-bg.jpg') img = sharp(await img.composite([{ input: STAIN, blend: 'multiply' }]).png().toBuffer())

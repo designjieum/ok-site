@@ -31,23 +31,23 @@ export function FinalCta() {
       <div className="mx-auto flex min-h-[720px] max-w-[1280px] flex-col justify-end px-5 pt-72 pb-20 md:min-h-[900px] md:px-10 lg:min-h-[640px] lg:justify-center lg:py-32">
         <h2 id="final-title" className="text-[clamp(34px,5.2vw,68px)] leading-[1.2] font-extrabold tracking-[-0.03em] break-keep">
           {c.title.map((t) => (
-            <span key={t} className="block">{t}</span>
+            <span key={t} className="block">{t}{' '}</span>
           ))}
         </h2>
         <p className="mt-6 text-[17px] leading-[1.6] text-surface/85 break-keep text-balance md:text-[20px]">{c.text}</p>
         <p className="mt-3 text-[15px] leading-[1.6] text-surface/65 md:text-[16px]">{c.meta}</p>
-        <div className="mt-10 grid w-full gap-3 md:grid-cols-2 lg:flex lg:w-auto lg:max-w-none">
+        <div className="mt-10 grid w-full grid-cols-1 gap-3 md:grid-cols-2 lg:flex lg:w-auto lg:max-w-none">
           <a
             href={SITE.telHref}
-            className="group inline-flex h-16 w-full items-center justify-center gap-3 bg-mint px-8 text-[18px] leading-none font-bold whitespace-nowrap text-ink transition-[transform,box-shadow] duration-250 ease-snap hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_var(--color-mint)] active:translate-y-0  lg:w-auto"
+            className="group inline-flex h-16 w-full items-center justify-center gap-2 bg-mint px-3 text-[clamp(16px,5vw,18px)] sm:gap-3 sm:px-8 leading-none font-bold whitespace-nowrap text-ink transition-[transform,box-shadow] duration-250 ease-snap hover:-translate-y-0.5 hover:shadow-[0_12px_32px_-12px_var(--color-mint)] active:translate-y-0  lg:w-auto"
           >
             <Icon name="phone" size={22} className="transition-transform duration-250 ease-snap group-hover:-rotate-12" />
             <span>{c.call}</span>
-            <span className="font-mono text-[17px] font-medium tabular-nums">{SITE.phone}</span>
+            <span className="font-mono text-[clamp(14px,4.7vw,17px)] font-medium tabular-nums">{SITE.phone}</span>
           </a>
           <a
             href={SITE.smsHref}
-            className="inline-flex h-16 w-full items-center justify-center gap-3 border border-surface/45 px-8 text-[18px] leading-none font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-250 ease-snap hover:-translate-y-0.5 hover:border-surface hover:bg-surface/10 active:translate-y-0  lg:w-auto"
+            className="inline-flex h-16 w-full items-center justify-center gap-2 border border-surface/45 px-3 text-[clamp(16px,5vw,18px)] sm:gap-3 sm:px-8 leading-none font-semibold whitespace-nowrap transition-[background-color,border-color,transform] duration-250 ease-snap hover:-translate-y-0.5 hover:border-surface hover:bg-surface/10 active:translate-y-0  lg:w-auto"
           >
             <Icon name="sms" size={22} />
             {c.sms}

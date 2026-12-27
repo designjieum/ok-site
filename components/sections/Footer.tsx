@@ -100,7 +100,7 @@ export function Footer() {
             </div>
             <a
               href={SITE.telHref}
-              className="mt-10 flex min-h-14 items-center font-mono text-[clamp(34px,5vw,68px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap text-mint tabular-nums transition-colors duration-250 ease-snap hover:text-surface"
+              className="mt-10 flex min-h-14 items-center font-mono text-[clamp(26px,10vw,34px)] md:text-[clamp(34px,5vw,68px)] leading-none font-medium tracking-[-0.04em] whitespace-nowrap text-mint tabular-nums transition-colors duration-250 ease-snap hover:text-surface"
             >
               {SITE.phone}
             </a>
@@ -124,9 +124,9 @@ export function Footer() {
         {/* 도면 표제란 */}
         <dl className="mt-16 grid grid-cols-2 border-t border-l border-surface/20 md:mt-20 lg:grid-cols-4">
           {f.sheet.map((s) => (
-            <div key={s.label} className="flex flex-col border-r border-b border-surface/20 p-4 md:p-6">
+            <div key={s.label} className="flex flex-col border-r border-b border-surface/20 px-3 py-4 min-[400px]:px-4 md:p-6">
               <dt className="text-[14px] leading-none text-surface/65">{s.label}</dt>
-              <dd className="mt-4 text-[clamp(22px,2.6vw,34px)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap tabular-nums">{s.value}</dd>
+              <dd className="mt-4 text-[clamp(15px,5.5vw,22px)] md:text-[clamp(22px,2.6vw,34px)] leading-none font-extrabold tracking-[-0.03em] whitespace-nowrap tabular-nums">{s.value}</dd>
               <dd className="mt-3 text-[14px] leading-[1.4] text-surface/65 break-keep">{s.note}</dd>
             </div>
           ))}

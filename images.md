@@ -31,7 +31,7 @@
 | 6 | service-heating.webp | 서비스 P-02 | 1200×900 | 4:3 | 카드 사진 | 생성 |
 | 7 | service-water.webp | 서비스 P-03 | 1200×900 | 4:3 | 카드 사진 | 생성 |
 | 8 | service-laundry.webp | 서비스 하단 빨래장 철거 띠 | 1600×800 | 2:1 | 띠 배너 사진 | 생성 (또는 실제 사진) |
-| 9~16 | case-01-before.webp ~ case-04-after.webp | 대표 사례 4건 | 1200×900 | 4:3 | 전·후 사진 | **사장님 제공 (자리만)** |
+| 9~16 | case-01-before.webp ~ case-04-after.webp | 대표 사례 4건 | 1200×900 | 4:3 | 전·후 사진 | 반영 완료 (`_source/images/사례`) |
 | 17 | case-1.webp ~ case-48.webp (일부 번호 제외) | 사례 하단 사진 띠 | 800×600 | 4:3 | 시공 사진 띠 | 기존 사진 재사용 |
 | 18 | review-explain.webp | 후기 | 1200×1500 | 4:5 | 큰 인용 옆 사진 | 생성 |
 | 19 | midcta-photo.webp | 중간 CTA 띠 | 1200×900 | 4:3 | 사진 문자 유도 | 생성 |
@@ -44,13 +44,12 @@
 | 26 | og-image.jpg | 공유 미리보기 | 1200×630 | 1.91:1 | OG 이미지 | 제작 (cta-bg + 로고) |
 | 27 | logo-symbol.svg / favicon | 헤더·파비콘 | — | 1:1 | 로고 심볼 | new_logo.png에서 추출 (작업 중 처리) |
 
-- **지금 필요한 것:** 사장님 제공 사례 전·후 사진 8장. (누수 카드 4장·최종 CTA 배경 2장은 2026-12-27 반영 완료, 원본은 `_source/images`, 변환은 `node scripts/import-images.mjs`)
+- **지금 필요한 것:** 없음. 모든 이미지 반영 완료 (원본은 `_source/images`, 변환은 `node scripts/import-images.mjs`)
 - 아이콘(생활 수리 칩), 강점 섹션의 배관 단면도, 절차 배관 선, 푸터 출장 지도는 모두 **코드(SVG)로 그린다**. 이미지 불필요.
 
 ## 반영 현황 (2026-12-21)
 
 - 반영 완료: 히어로 영상 4개(데스크톱·모바일 × MP4·WebM), 포스터 2장, 이미지 14장. 공유 미리보기(og-image.jpg)는 cta-bg.webp로 다시 만들었다.
-- 남은 것: 사례 4건의 전·후 사진 8장(case-01~04-before/after). 사장님께 받으면 `CASES.ready: true`로 바꾼다.
 
 - 2026-12-27: 히어로 영상의 배관 조이기 장면은 공구와 배관이 맞물리지 않아 뺐다(14초 → 11.5초). `sh scripts/make-hero-video.sh`로 다시 만든다.
 
@@ -183,10 +182,10 @@
 ### 9~16. 대표 사례 전·후 사진 (사장님 제공 — 자리만)
 | 파일명 | 내용 |
 |---|---|
-| case-01-before.webp / case-01-after.webp | 사례 1 전·후 [확인 필요] |
-| case-02-before.webp / case-02-after.webp | 사례 2 전·후 [확인 필요] |
-| case-03-before.webp / case-03-after.webp | 사례 3 전·후 [확인 필요] |
-| case-04-before.webp / case-04-after.webp | 사례 4 전·후 [확인 필요] |
+| case-01-before.webp / case-01-after.webp | 사례 1 전·후 (반영 완료, 원본 `_source/images/사례`) |
+| case-02-before.webp / case-02-after.webp | 사례 2 전·후 (반영 완료) |
+| case-03-before.webp / case-03-after.webp | 사례 3 전·후 (반영 완료) |
+| case-04-before.webp / case-04-after.webp | 사례 4 전·후 (반영 완료) |
 - 사이즈: 1200×900 (4:3), WebP. 전·후는 **같은 위치·같은 각도**로 찍은 사진이 가장 좋다.
 - 받으면 색보정만 공통 톤(쿨톤, 채도 약간 낮춤)으로 맞춘다.
 - 사례마다 필요한 글: 지역/건물 유형 · 증상 · 찾은 원인 · 해결과 마감 (각 한 줄).

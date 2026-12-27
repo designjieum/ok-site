@@ -54,7 +54,7 @@ export function Problem() {
         <div>
           <h2 id="problem-title" className="text-[clamp(32px,4.4vw,56px)] leading-[1.22] font-extrabold tracking-[-0.03em] break-keep text-balance">
             {p.title.map((t) => (
-              <span key={t} className="block">{t}</span>
+              <span key={t} className="block">{t}{' '}</span>
             ))}
           </h2>
           <p className="mt-6 hidden items-center gap-3 text-[17px] leading-[1.6] text-surface/75 lg:flex">

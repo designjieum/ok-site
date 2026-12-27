@@ -36,12 +36,12 @@ export function Hero() {
       <LeakMarker />
 
       <div className="relative mx-auto mt-auto w-full max-w-[1280px] px-5 pb-8 md:px-10 md:pb-12">
-        <p className="anim-fade mb-4 flex items-center gap-3 font-mono text-[12px] leading-none tracking-[0.08em] text-mint md:mb-6 md:text-[13px]" style={d(0)}>
-          <span aria-hidden="true" className="inline-block h-px w-8 bg-mint" />
-          <span className="font-sans font-semibold tracking-[0.02em]">{HERO.label}</span>
-        </p>
-
-        <h1 aria-label={HERO.titlePlain} className="max-w-[14em] text-[clamp(34px,5.4vw,72px)] leading-[1.18] font-extrabold tracking-[-0.03em] break-keep text-balance">
+        <h1 aria-label={`${HERO.label}. ${HERO.titlePlain}`} className="max-w-[14em] text-[clamp(34px,5.4vw,72px)] leading-[1.18] font-extrabold tracking-[-0.03em] break-keep text-balance">
+          {/* 지역·업종을 제목 태그 안에 넣어 검색엔진이 함께 읽게 한다 */}
+          <span aria-hidden="true" className="anim-fade mb-4 flex items-center gap-3 font-mono text-[12px] leading-none font-normal tracking-[0.08em] text-mint md:mb-6 md:text-[13px]" style={d(0)}>
+            <span aria-hidden="true" className="inline-block h-px w-8 bg-mint" />
+            <span className="font-sans font-semibold tracking-[0.02em]">{HERO.label}</span>
+          </span>
           {HERO.titleLines.map((line, i) => (
             <span key={i} aria-hidden="true" className="reveal-line">
               <span style={d(0.05 + i * 0.08)}>
