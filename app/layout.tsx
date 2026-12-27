@@ -18,7 +18,14 @@ export const metadata: Metadata = {
   applicationName: SITE.brand,
   alternates: { canonical: '/' },
   robots: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1, 'max-video-preview': -1 },
-  icons: { apple: '/apple-touch-icon.png' },
+  icons: {
+    icon: [
+      { url: '/favicon.ico', sizes: '48x48' },
+      { url: '/favicon-96.png', type: 'image/png', sizes: '96x96' },
+      { url: '/favicon-192.png', type: 'image/png', sizes: '192x192' },
+    ],
+    apple: '/apple-touch-icon.png',
+  },
   verification: { other: { 'naver-site-verification': SITE.naverVerification } },
   openGraph: {
     type: 'website',
