@@ -39,7 +39,7 @@ function Item({ q, a, i, open, onToggle }: { q: string; a: string; i: number; op
         className={`grid transition-[grid-template-rows] duration-300 ease-snap ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden" inert={!open}>
-          <p className="max-w-[40em] pr-9 pb-7 pl-[44px] text-[16px] leading-[1.7] text-ink/75 break-keep text-pretty md:pl-[60px] md:text-[17px]">{a}</p>
+          <p className="pb-7 pl-[44px] text-[16px] leading-[1.7] text-ink/75 break-keep text-pretty md:pl-[60px] md:text-[17px]">{a}</p>
         </div>
       </div>
     </li>

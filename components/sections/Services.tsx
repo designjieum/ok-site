@@ -1,9 +1,11 @@
 import { SERVICES, SITE } from '@/lib/content'
+import { ImageSlot } from '@/components/ui/ImageSlot'
 import { RevealImage } from '@/components/ui/RevealImage'
 import { LineIcon } from '@/components/ui/LineIcons'
 import { Icon } from '@/components/ui/Icon'
 
 type Main = (typeof SERVICES.main)[number]
+type Leak = (typeof SERVICES.leak.items)[number]
 
 /** 도면 태그 머리: 부품 번호 + 치수선 */
 function TagHead({ code }: { code: string }) {
@@ -29,20 +31,24 @@ function Tags({ tags }: { tags: string[] }) {
   )
 }
 
-function BigCard({ s }: { s: Main }) {
+/** 증상 카드: 세로 사진 위에 제목과 한 줄 설명 */
+function LeakCard({ s, delay }: { s: Leak; delay: number }) {
   return (
-    <article className="group corner-cut flex h-full flex-col bg-paper p-5 md:p-8">
-      <TagHead code={s.code} />
-      <RevealImage
-        src={s.image}
-        alt={s.alt}
-        className="mt-5 aspect-[4/3] lg:aspect-auto lg:min-h-[320px] lg:flex-1"
-        imgClassName="transition-transform duration-500 ease-out-expo group-hover:scale-[1.04]"
-      />
-      <h3 className="mt-6 text-[26px] leading-[1.25] font-extrabold tracking-[-0.02em] md:text-[32px]">{s.title}</h3>
-      <p className="mt-3 max-w-[30em] text-[17px] leading-[1.65] text-ink/75 break-keep text-pretty">{s.text}</p>
-      <Tags tags={s.tags} />
-    </article>
+    <li className="group corner-cut relative isolate flex aspect-[4/5] flex-col justify-end overflow-hidden bg-ink text-surface max-sm:aspect-square">
+      <div className="absolute inset-0 -z-10">
+        <ImageSlot
+          img={s.image}
+          tone="dark"
+          delay={delay}
+          className={`w-full [&_img]:object-top transition-transform duration-500 ease-out-expo group-hover:scale-[1.04] ${s.image.ready ? 'h-full' : 'h-[56%]'}`}
+        />
+      </div>
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[linear-gradient(to_top,var(--color-ink)_8%,color-mix(in_oklab,var(--color-ink)_82%,transparent)_38%,transparent_72%)]" />
+      <div className="p-5 lg:p-6">
+        <h4 className="text-[21px] leading-[1.3] font-extrabold tracking-[-0.02em] break-keep xl:text-[23px]">{s.title}</h4>
+        <p className="mt-2 text-[16px] leading-[1.55] text-surface/85 break-keep text-pretty">{s.text}</p>
+      </div>
+    </li>
   )
 }
 
@@ -59,7 +65,7 @@ function SideCard({ s, delay }: { s: Main; delay: number }) {
       <div className="flex flex-col">
         <TagHead code={s.code} />
         <h3 className="mt-5 text-[22px] leading-[1.3] font-extrabold tracking-[-0.02em] md:text-[24px]">{s.title}</h3>
-        <p className="mt-2 text-[16px] leading-[1.65] text-ink/75 break-keep text-pretty">{s.text}</p>
+        <p className="mt-2 text-[16px] leading-[1.65] text-ink/75 break-keep text-balance">{s.text}</p>
         <Tags tags={s.tags} />
       </div>
     </article>
@@ -68,7 +74,6 @@ function SideCard({ s, delay }: { s: Main; delay: number }) {
 
 export function Services() {
   const s = SERVICES
-  const [big, ...side] = s.main
   const l = s.laundry
 
   return (
@@ -81,25 +86,35 @@ export function Services() {
           <p className="max-w-[28em] text-[17px] leading-[1.65] text-ink/75 break-keep text-pretty lg:justify-self-end">{s.sub}</p>
         </div>
 
-        <div className="mt-12 grid gap-4 md:mt-16 lg:grid-cols-12 lg:grid-rows-2 lg:gap-6">
-          <div className="lg:col-span-7 lg:row-span-2">
-            <BigCard s={big} />
+        {/* P-01 누수: 증상별 카드 4장 */}
+        <div className="mt-12 md:mt-16">
+          <TagHead code={s.leak.code} />
+          <div className="mt-6 flex flex-col gap-2 lg:flex-row lg:items-baseline lg:gap-6">
+            <h3 className="shrink-0 text-[26px] leading-[1.25] font-extrabold tracking-[-0.02em] md:text-[32px]">{s.leak.title}</h3>
+            <p className="text-[17px] leading-[1.65] text-ink/75 break-keep text-pretty">{s.leak.text}</p>
           </div>
-          {side.map((x, i) => (
-            <div key={x.code} className="lg:col-span-5">
-              <SideCard s={x} delay={0.1 * (i + 1)} />
-            </div>
+          <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {s.leak.items.map((x, i) => (
+              <LeakCard key={x.title} s={x} delay={0.08 * i} />
+            ))}
+          </ul>
+        </div>
+
+        {/* P-02 · P-03 */}
+        <div className="mt-4 grid gap-4 lg:grid-cols-2">
+          {s.main.map((x, i) => (
+            <SideCard key={x.code} s={x} delay={0.1 * i} />
           ))}
         </div>
 
         {/* 생활 수리: 도면 부품표처럼 */}
         <div className="mt-20 md:mt-24">
           <h3 className="text-[22px] leading-[1.3] font-bold tracking-[-0.02em] md:text-[26px]">{s.extraTitle}</h3>
-          <ul className="mt-6 grid grid-cols-3 border-t border-l border-ink/15 sm:grid-cols-5 lg:grid-cols-9">
+          <ul className="mt-6 grid grid-cols-12 border-t border-l border-ink/15 lg:grid-cols-7">
             {s.extras.map((e, i) => (
               <li
                 key={e.label}
-                className="group flex flex-col items-center gap-3 border-r border-b border-ink/15 px-2 py-6 transition-colors duration-250 ease-snap hover:bg-paper md:py-8"
+                className="group col-span-3 flex flex-col items-center gap-3 border-r border-b border-ink/15 px-2 nth-[n+5]:col-span-4 lg:col-span-1 lg:nth-[n+5]:col-span-1 py-6 transition-colors duration-250 ease-snap hover:bg-paper md:py-8"
               >
                 <span className="font-mono text-[11px] leading-none text-ink/40 tabular-nums" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}

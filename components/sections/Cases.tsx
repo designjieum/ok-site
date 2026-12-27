@@ -74,7 +74,7 @@ export function Cases() {
         <div className="mx-auto flex max-w-[1280px] flex-wrap items-baseline justify-between gap-2 px-5 md:px-10">
           <h3 className="text-[20px] leading-none font-bold">{c.galleryTitle}</h3>
           <p className="text-[15px] leading-none text-surface/60">
-            {c.galleryNote} <span className="font-mono tabular-nums">{g.length}</span>
+            {c.galleryNote}
           </p>
         </div>
         <div className="marquee mt-8" role="region" aria-label={c.galleryTitle} tabIndex={0}>

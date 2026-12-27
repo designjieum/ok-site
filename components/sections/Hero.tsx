@@ -90,7 +90,7 @@ export function Hero() {
               </span>
               <span className="flex min-w-0 flex-col gap-2">
                 <strong className="text-[16px] leading-none font-bold tracking-[-0.01em] md:text-[17px]">{b.strong}</strong>
-                <span className="text-[13px] leading-[1.4] text-surface/65 break-keep">{b.text}</span>
+                <span className="text-[13px] leading-[1.4] text-surface/65 break-keep text-balance">{b.text}</span>
               </span>
             </li>
           ))}

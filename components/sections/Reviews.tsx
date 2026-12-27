@@ -69,7 +69,7 @@ export function Reviews() {
         <div className="mt-16 flex items-center justify-between gap-4 md:mt-20">
           <p className="text-[15px] leading-[1.5] text-ink/60">
             <span className="whitespace-nowrap font-semibold text-ink">
-              {r.countLabel} <span className="font-mono tabular-nums">{r.items.length}</span>
+              {r.countLabel}
             </span>{" · "}
             {r.sourceNote}
           </p>

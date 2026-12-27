@@ -62,7 +62,6 @@ export function Process() {
                 <strong className="text-[20px] leading-[1.3] font-bold tracking-[-0.02em] break-keep md:text-[21px]">{s.title}</strong>
               </p>
               <p className="mt-3 text-[16px] leading-[1.65] text-ink/75 break-keep text-pretty">{s.text}</p>
-              {'note' in s && s.note && <p className="mt-2 text-[14px] leading-[1.5] text-ink/55">{s.note}</p>}
               </div>
               <ImageSlot img={s.image} className="mt-5 aspect-[4/3] md:mt-0 xl:mt-5" delay={i * 0.08} />
             </motion.li>

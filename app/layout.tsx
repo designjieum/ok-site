@@ -44,7 +44,11 @@ const jsonLd = {
   image: `${SITE.url}/og-image.jpg`,
   logo: `${SITE.url}/icon-512.png`,
   description: SITE.description,
-  areaServed: SITE.areas.map((a) => ({ '@type': 'City', name: `경기도 ${a}시` })),
+  areaServed: [
+    ...SITE.areas.map((a) => ({ '@type': 'City', name: `경기도 ${a}시` })),
+    { '@type': 'City', name: '서울특별시' },
+    { '@type': 'AdministrativeArea', name: '경기북부' },
+  ],
   openingHoursSpecification: [
     {
       '@type': 'OpeningHoursSpecification',
